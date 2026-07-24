@@ -1,3 +1,5 @@
+const axios = require("axios");
+
 require("dotenv").config();
 
 const { App } = require("@slack/bolt");
@@ -19,6 +21,7 @@ app.command("/tuffyo-ping", async ({ command, ack, respond }) => {
   await app.start();
   console.log("bot is running!");
 })();
+
 app.command("/tuffyo-help", async ({ ack, respond }) => {
   await ack();
   await respond({
@@ -27,4 +30,15 @@ app.command("/tuffyo-help", async ({ ack, respond }) => {
 /tuffyo-ping - Check bot latency
 /tuffyo-catfact - Get a cat fact`
   });
+});
+
+app.command("/tuffyo-catfact", async ({ ack, respond }) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://catfact.ninja/fact");
+    await respond({ text: `Cat Fact:\n${response.data.fact}` });
+  } catch (err) {
+    await respond({ text: "Failed to fetch a cat fact." });
+  }
 });
