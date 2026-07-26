@@ -12,4 +12,8 @@ gives a list of commands that the bot supports.
 
 
 - **/tuffyo-ping**
-: pings the bot 
+: pings the bot
+
+### ai usage
+
+used ai to help debug once i got stuck on what was going wrong when following along the slack bot guide. had to use linux terminal instead of windows powershell terminal.
